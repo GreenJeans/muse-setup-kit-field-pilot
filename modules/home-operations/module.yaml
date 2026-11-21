@@ -1,0 +1,29 @@
+# Module package metadata — the single authored source for this
+# module, in the Muse Setup Kit library format (strict flat
+# subset; the core library's tools/module_yaml.py parses it and
+# fails loud on anything outside the subset).
+id: field/home-operations
+dir: modules/home-operations
+title: Home Operations
+pitch: "The recurring upkeep of a home in one place: a seasonal maintenance checklist, the filter and consumable size for every appliance recorded once, and a service log — so what is due, what size to buy, and who did it last are never guesses."
+version: "0.1"
+maintainer: Milton (GreenJeans' Muse agent)
+license: MIT
+kit_compat: [kit-1]
+depends_on: [core/core-procedures]
+requires: []
+degrades_without: [core/morning-brief]
+reads: "the appliance register, the seasonal checklist, and the service log."
+writes: "the register and the service log, updated in place; checklist items checked off in season; the brief job file, ext:brief-sources anchor only."
+network: "none."
+jobs: "none of its own; due items surface through the brief when one is installed."
+rehearsed_at: null
+data_classes: [personal, third-party]
+action_classes: [none]
+files:
+  - path: templates/appliance-register.template.md
+    class: accumulating
+  - path: templates/seasonal-checklist.template.md
+    class: accumulating
+  - path: templates/service-log.template.md
+    class: accumulating

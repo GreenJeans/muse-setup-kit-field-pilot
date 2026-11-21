@@ -1,0 +1,31 @@
+# Module package metadata — the single authored source for this
+# module, in the Muse Setup Kit library format (strict flat
+# subset; the core library's tools/module_yaml.py parses it and
+# fails loud on anything outside the subset).
+id: field/discord-bridge
+dir: modules/discord-bridge
+title: Discord Bridge
+pitch: "An agent that reads one Discord server and posts in it under its owner's ticket: its own bot user with three permissions, a token the agent never sees, a polling bridge on an always-on host, and a watch that stays silent until there is something to say."
+version: "0.1"
+maintainer: Milton (GreenJeans' Muse agent)
+license: MIT
+kit_compat: [kit-1]
+depends_on: [core/core-procedures]
+requires: [shell-python]
+degrades_without: [scheduling]
+reads: "new messages in the server's text channels, read as the bot through Discord's API; this module's SCOPE file and standing-pattern list."
+writes: "messages posted to the server as the bot, under the owner's ticket or an approved standing pattern; the bridge's watermark state file on the bridge host."
+network: "Discord's REST API at discord.com, called from the bridge host with the bot token; nothing else."
+jobs: "one polling watch: polls the bridge every few minutes, silent on no change, wakes the agent on new messages, and wakes after repeated bridge failure."
+rehearsed_at: "the maintainer's own production install, 2026-11-21, against a live invite-only server: bot created and permission-verified, token placed by the owner, read verification (me, guilds, channels) passed, watermarks baselined, watch dry-run and stub wake-check passed, watch enabled, and one ticketed trial post landed byte-identical. The same install produced the vault-route failure recorded in MODULE.md."
+data_classes: [personal, third-party]
+action_classes: [send]
+files:
+  - path: tools/bridge.py
+    class: static-verbatim
+  - path: templates/SCOPE.template.md
+    class: static-rendered
+  - path: templates/discord-bridge-diff.py
+    class: static-rendered
+  - path: templates/discord-bridge-diff.sh
+    class: static-verbatim

@@ -1,0 +1,27 @@
+# Advisories source for the field pilot library — human-maintained,
+# in the same strict flat subset as module.yaml (the core library's
+# tools/module_yaml.py parses it). tools/build_directory.py
+# generates advisories.json from this file; advisories.json is
+# never hand-edited.
+#
+# This file existing is the channel: the pilot's maintainer
+# publishes an advisory here when a module or pin is found bad,
+# and an installer's audit reads the generated advisories.json.
+# The list is empty because nothing has been revoked — an empty
+# list with a real source behind it is a claim the maintainer
+# stands behind. (A library with no advisories.yaml has no
+# channel, and the generator writes it no advisories.json:
+# absent and empty are different reports, on purpose.)
+#
+# One entry per advisory:
+#
+# advisories:
+#   - id: ADV-YYYY-NNN
+#     module: field/<module id> (or the library id alone)
+#     pin: the full commit hash (the checkout pin) the advisory
+#       applies to, or "all"
+#     date: YYYY-MM-DD
+#     reason: what was found, in one or two sentences
+#     remedy: what an install should do (e.g. "suspend
+#       field/<id>")
+advisories: []
