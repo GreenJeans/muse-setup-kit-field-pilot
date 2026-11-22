@@ -63,11 +63,15 @@ def run_bridge(*args):
 def fail(state, why):
     state["consecutive_failures"] = state.get("consecutive_failures", 0) + 1
     save_state(state)
-    if state["consecutive_failures"] >= FAIL_WAKE_THRESHOLD:
+    n = state["consecutive_failures"]
+    # Failure is news once, then on a widening cadence: wake at the
+    # threshold, again an hour later, then every ~2.5 hours (at a
+    # 5-minute poll). Waking on every poll forever is spam.
+    if n == FAIL_WAKE_THRESHOLD or n == 15 or (n > 15 and (n - 15) % 30 == 0):
         decide("wake", "discord bridge failing repeatedly",
-               {"failures": state["consecutive_failures"], "last_error": why})
+               {"failures": n, "last_error": why})
     decide("silent", "bridge error, staying silent",
-           {"failures": state["consecutive_failures"], "last_error": why})
+           {"failures": n, "last_error": why})
 
 
 def main():
